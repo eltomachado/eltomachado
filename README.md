@@ -156,7 +156,11 @@ Tem mais coisa aberta por aqui:
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/eltomachado/eltomachado/output/github-snake.svg?v=4" alt="snake"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eltomachado/eltomachado/output/github-snake-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/eltomachado/eltomachado/output/github-snake.svg"/>
+  <img alt="a cobrinha comendo meus commits" src="https://raw.githubusercontent.com/eltomachado/eltomachado/output/github-snake.svg"/>
+</picture>
 
 </div>
 

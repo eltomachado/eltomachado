@@ -1,25 +1,38 @@
 name: Generate Snake Animation
 
 on:
+  # a cada 12 horas
   schedule:
-    - cron: '0 */12 * * *'  # Atualiza a cada 12 horas
+    - cron: '0 */12 * * *'
+
+  # botão "Run workflow" na aba Actions
   workflow_dispatch:
 
+  # sempre que algo for pra main
+  push:
+    branches:
+      - main
+
 jobs:
-  build:
+  generate:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v3
-
-      - name: Generate Snake Animation
-        uses: Platane/snk@master
+      # lê o grid de contribuições e desenha a cobrinha comendo os quadradinhos
+      - name: Gera o SVG da cobrinha
+        uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: eltomachado  # Seu nome de usuário do GitHub
-          svg_out_path: dist/github-snake.svg  # Local de saída do SVG
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
 
-      - name: Deploy to GitHub Pages
-        uses: crazy-max/ghaction-github-pages@v2.1.3
+      # joga o conteúdo de dist/ na branch output
+      - name: Publica na branch output
+        uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist

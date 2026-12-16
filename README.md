@@ -156,7 +156,7 @@ Tem mais coisa aberta por aqui:
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/eltomachado/eltomachado/output/github-snake.svg?v=4" alt="snake" width="100%"/>
+<img src="https://raw.githubusercontent.com/eltomachado/eltomachado/output/github-snake.svg?v=4" alt="snake"/>
 
 </div>
 
